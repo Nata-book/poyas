@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Тексториум: Часовые пояса — Викторина</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-gradient-start: #e6f2ff;
+      --bg-gradient-end: #f4f9ff;
+      --primary: #1e56a0;
+      --primary-hover: #163172;
+      --accent: #3b82f6;
+      --accent-light: #dbeafe;
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --success-bg: #dcfce7;
+      --success-border: #22c55e;
+      --success-text: #15803d;
+      --error-bg: #fee2e2;
+      --error-border: #ef4444;
+      --error-text: #b91c1c;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --shadow: 0 12px 32px rgba(30, 86, 160, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      line-height: 1.5;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 680px;
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      border: 2px solid #d0e5ff;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    /* Шапка в стиле Тексториум */
+    .header {
+      background: linear-gradient(90deg, #1e56a0 0%, #2b6cb0 100%);
+      color: #ffffff;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.3px;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    .topic-badge {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Прогресс-бар */
+    .progress-wrapper {
+      background: #eef6ff;
+      padding: 12px 24px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #cbd5e1;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #3b82f6, #1e56a0);
+      width: 0%;
+      border-radius: 999px;
+      transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Контентная область */
+    .content {
+      padding: 28px 24px;
+    }
+
+    .screen {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Стартовый экран */
+    .intro-hero {
+      text-align: center;
+      padding: 12px 0;
+    }
+
+    .globe-emoji {
+      font-size: 4rem;
+      margin-bottom: 12px;
+      display: inline-block;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 12px;
+      line-height: 1.25;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 500px;
+      margin: 0 auto 24px;
+    }
+
+    .question-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 14px;
+      line-height: 1.4;
+    }
+
+    .quote-box {
+      background: #f1f7ff;
+      border-left: 4px solid var(--accent);
+      padding: 14px 16px;
+      border-radius: 0 12px 12px 0;
+      margin-bottom: 18px;
+      font-style: italic;
+      color: #1e3a8a;
+      font-weight: 600;
+    }
+
+    /* Варианты ответов */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: all 0.2s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: #f0f7ff;
+      transform: translateY(-1px);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-marker {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-top: 1px;
+      transition: all 0.2s ease;
+    }
+
+    .option-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+    }
+
+    .option-btn.correct .option-marker {
+      background: var(--success-border);
+      border-color: var(--success-border);
+      color: #fff;
+    }
+
+    .option-btn.wrong {
+      background: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error-text);
+    }
+
+    .option-btn.wrong .option-marker {
+      background: var(--error-border);
+      border-color: var(--error-border);
+      color: #fff;
+    }
+
+    /* Блок обратной связи */
+    .feedback-box {
+      display: none;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      margin-bottom: 20px;
+      font-size: 0.95rem;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .feedback-box.visible {
+      display: block;
+    }
+
+    .feedback-box.success {
+      background: var(--success-bg);
+      border: 1px solid #86efac;
+      color: #14532d;
+    }
+
+    .feedback-box.error {
+      background: #fff1f2;
+      border: 1px solid #fecdd3;
+      color: #881337;
+    }
+
+    .feedback-title {
+      font-weight: 800;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    /* Кнопки действий */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 15px 24px;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.99);
+    }
+
+    .btn-hidden {
+      display: none;
+    }
+
+    /* Экран результатов */
+    .result-card {
+      text-align: center;
+    }
+
+    .score-circle {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #dbeafe, #eff6ff);
+      border: 4px solid var(--primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      color: var(--primary);
+    }
+
+    .score-number {
+      font-size: 2.1rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .score-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .result-message {
+      font-size: 1.1rem;
+      color: var(--text-main);
+      margin-bottom: 24px;
+    }
+
+    /* Адаптив под мобильные устройства */
+    @media (max-width: 520px) {
+      body {
+        padding: 10px;
+      }
+
+      .header {
+        padding: 14px 16px;
+      }
+
+      .topic-badge {
+        display: none;
+      }
+
+      .content {
+        padding: 20px 16px;
+      }
+
+      h1 {
+        font-size: 1.45rem;
+      }
+
+      .question-title {
+        font-size: 1.12rem;
+      }
+
+      .option-btn {
+        padding: 12px 14px;
+        font-size: 0.95rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="app-container">
+    <!-- Шапка -->
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon">📖</div>
+        <span>Тексториум</span>
+      </div>
+      <div class="topic-badge">Часовые пояса</div>
+    </header>
+
+    <!-- Прогресс-бар -->
+    <div id="progress-wrapper" class="progress-wrapper" style="display: none;">
+      <div class="progress-info">
+        <span id="question-counter">Вопрос 1 из 5</span>
+        <span id="score-counter">Верно: 0</span>
+      </div>
+      <div class="progress-track">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+    </div>
+
+    <div class="content">
+      <!-- 1. Стартовый экран -->
+      <section id="start-screen" class="screen active">
+        <div class="intro-hero">
+          <div class="globe-emoji">🌍</div>
+          <h1>Почему разные часовые пояса?</h1>
+          <p class="subtitle">
+            Проверь, насколько хорошо ты разобрался в теме! Ответь на 5 вопросов по тексту и заданиям «Тексториума».
+          </p>
+          <button class="btn-primary" onclick="startQuiz()">Начать викторину</button>
+        </div>
+      </section>
+
+      <!-- 2. Экран вопроса -->
+      <section id="quiz-screen" class="screen">
+        <h2 id="question-text" class="question-title"></h2>
+        <div id="quote-box" class="quote-box" style="display: none;"></div>
+
+        <div id="options-container" class="options-list"></div>
+
+        <div id="feedback-box" class="feedback-box">
+          <span id="feedback-title" class="feedback-title"></span>
+          <span id="feedback-text"></span>
+        </div>
+
+        <button id="next-btn" class="btn-primary btn-hidden" onclick="nextQuestion()">Следующий вопрос →</button>
+      </section>
+
+      <!-- 3. Финальный экран -->
+      <section id="result-screen" class="screen">
+        <div class="result-card">
+          <div class="score-circle">
+            <span id="final-score" class="score-number">5 / 5</span>
+            <span class="score-label">баллов</span>
+          </div>
+          <h1 id="result-title">Отличный результат!</h1>
+          <p id="result-message" class="result-message"></p>
+          <button class="btn-primary" onclick="restartQuiz()">Пройти ещё раз ↻</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const quizData = [
+      {
+        question: "Выбери главную причину появления часовых поясов на Земле:",
+        quote: null,
+        options: [
+          "В разных странах люди просто любят просыпаться в разное время.",
+          "Земля вращается вокруг своей оси, поэтому Солнце освещает разные её части в разное время.",
+          "Учёные разделили сутки на части, чтобы усложнить перелёты на самолётах.",
+          "В некоторых странах сутки длятся по 48 часов, а в других — по 12."
+        ],
+        correctIndex: 1,
+        explanation: "Верно! Из-за вращения Земли вокруг своей оси восход и закат в разных частях планеты происходят не одновременно."
+      },
+      {
+        question: "Что такое меридиан и от какой линии ведётся начальный отсчёт часовых поясов?",
+        quote: null,
+        options: [
+          "Меридиан — это воображаемая линия от Северного полюса к Южному; начальный отсчёт ведут от нулевого меридиана через Гринвич.",
+          "Меридиан — это экватор, а начальный отсчёт ведут от Южного полюса.",
+          "Меридиан — это граница страны, а начальный отсчёт меняется каждый месяц.",
+          "Меридиан — это вращение Земли вокруг Солнца за 24 часа."
+        ],
+        correctIndex: 0,
+        explanation: "Меридиан проходит от Северного полюса к Южному, а точкой отсчёта служит нулевой меридиан, проходящий через Гринвич в Великобритании."
+      },
+      {
+        question: "Почему нельзя сделать так, чтобы во всём мире всегда было одно и то же местное время?",
+        quote: null,
+        options: [
+          "Потому что часы на разных континентах сделаны из разных материалов.",
+          "Потому что при едином времени в одних местах полдень приходился бы на ночь, а привычный распорядок дня людей сбился бы.",
+          "Потому что самолёты могут летать только в одном часовом поясе.",
+          "Потому что Солнце не светит над странами, где нет часовых поясов."
+        ],
+        correctIndex: 1,
+        explanation: "Если бы везде было одинаковое время, у одних людей 12:00 дня приходилось бы на глубокую ночь, а распорядок дня перестал бы совпадать с солнцем."
+      },
+      {
+        question: "Прав ли тот, кто говорит так? Проверь утверждение по тексту:",
+        quote: "«Если в одной стране наступил новый день, значит, во всех остальных странах тоже наступил новый день».",
+        options: [
+          "Да, прав — новый день наступает во всех часовых поясах в одну и ту же секунду.",
+          "Нет, не прав — Земля поворачивается постепенно, поэтому в разных часовых поясах время разное и новый день наступает не одновременно.",
+          "Да, прав — если на часах полночь в одном городе, полночь везде.",
+          "Нет, не прав — новый день наступает только в Великобритании."
+        ],
+        correctIndex: 1,
+        explanation: "Утверждение неверное: поскольку Земля поворачивается постепенно и на планете около 24 часовых поясов, время в разных регионах отличается."
+      },
+      {
+        question: "Человек вылетел из города утром и прилетел в другой город — тоже утром, хотя полёт длился несколько часов. Как такое возможно?",
+        quote: null,
+        options: [
+          "Самолёт летел назад во времени и пересёк границу другого часового пояса.",
+          "В городе прилёта время сдвинуто относительно города вылета из-за разницы часовых поясов.",
+          "На самолёте остановились все часы во время взлёта.",
+          "В одном из городов утро длится целые сутки."
+        ],
+        correctIndex: 1,
+        explanation: "При перелёте между разными часовыми поясами местное время в пункте назначения может отличаться от времени отправления, поэтому на часах снова оказывается утро."
+      }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+    let answered = false;
+
+    const startScreen = document.getElementById('start-screen');
+    const quizScreen = document.getElementById('quiz-screen');
+    const resultScreen = document.getElementById('result-screen');
+    const progressWrapper = document.getElementById('progress-wrapper');
+
+    const questionCounter = document.getElementById('question-counter');
+    const scoreCounter = document.getElementById('score-counter');
+    const progressFill = document.getElementById('progress-fill');
+
+    const questionText = document.getElementById('question-text');
+    const quoteBox = document.getElementById('quote-box');
+    const optionsContainer = document.getElementById('options-container');
+    const feedbackBox = document.getElementById('feedback-box');
+    const feedbackTitle = document.getElementById('feedback-title');
+    const feedbackText = document.getElementById('feedback-text');
+    const nextBtn = document.getElementById('next-btn');
+
+    function startQuiz() {
+      currentQuestion = 0;
+      score = 0;
+      startScreen.classList.remove('active');
+      resultScreen.classList.remove('active');
+      quizScreen.classList.add('active');
+      progressWrapper.style.display = 'block';
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      answered = false;
+      const q = quizData[currentQuestion];
+
+      questionCounter.textContent = `Вопрос ${currentQuestion + 1} из ${quizData.length}`;
+      scoreCounter.textContent = `Верно: ${score}`;
+      const progressPercent = (currentQuestion / quizData.length) * 100;
+      progressFill.style.width = `${progressPercent}%`;
+
+      questionText.textContent = q.question;
+
+      if (q.quote) {
+        quoteBox.textContent = q.quote;
+        quoteBox.style.display = 'block';
+      } else {
+        quoteBox.style.display = 'none';
+      }
+
+      feedbackBox.className = 'feedback-box';
+      nextBtn.classList.add('btn-hidden');
+      nextBtn.textContent = currentQuestion === quizData.length - 1 ? 'Показать результат 🎉' : 'Следующий вопрос →';
+
+      optionsContainer.innerHTML = '';
+      const letters = ['А', 'Б', 'В', 'Г'];
+
+      q.options.forEach((optionText, index) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.innerHTML = `
+          <span class="option-marker">${letters[index]}</span>
+          <span>${optionText}</span>
+        `;
+        btn.onclick = () => selectOption(index, btn);
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+    function selectOption(selectedIndex, selectedBtn) {
+      if (answered) return;
+      answered = true;
+
+      const q = quizData[currentQuestion];
+      const allButtons = optionsContainer.querySelectorAll('.option-btn');
+
+      allButtons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === q.correctIndex) {
+          btn.classList.add('correct');
+          btn.querySelector('.option-marker').textContent = '✓';
+        }
+      });
+
+      if (selectedIndex === q.correctIndex) {
+        score++;
+        scoreCounter.textContent = `Верно: ${score}`;
+        feedbackBox.className = 'feedback-box success visible';
+        feedbackTitle.textContent = 'Правильно!';
+      } else {
+        selectedBtn.classList.add('wrong');
+        selectedBtn.querySelector('.option-marker').textContent = '✕';
+        feedbackBox.className = 'feedback-box error visible';
+        feedbackTitle.textContent = 'Не совсем так!';
+      }
+
+      feedbackText.textContent = q.explanation;
+      nextBtn.classList.remove('btn-hidden');
+    }
+
+    function nextQuestion() {
+      currentQuestion++;
+      if (currentQuestion < quizData.length) {
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function showResults() {
+      quizScreen.classList.remove('active');
+      progressFill.style.width = '100%';
+      setTimeout(() => {
+        progressWrapper.style.display = 'none';
+        resultScreen.classList.add('active');
+      }, 250);
+
+      document.getElementById('final-score').textContent = `${score} / ${quizData.length}`;
+      const resultTitle = document.getElementById('result-title');
+      const resultMessage = document.getElementById('result-message');
+
+      if (score === quizData.length) {
+        resultTitle.textContent = 'Блестяще! Настоящий путешественник во времени!';
+        resultMessage.textContent = 'Ты ответил правильно на все вопросы и отлично разобрался в том, как вращение Земли связано с часовыми поясами.';
+      } else if (score >= 3) {
+        resultTitle.textContent = 'Хороший результат!';
+        resultMessage.textContent = 'Ты хорошо ориентируешься в теме, но в паре вопросов стоит ещё раз перечитать текст о часовых поясах и меридианах.';
+      } else {
+        resultTitle.textContent = 'Стоит повторить тему!';
+        resultMessage.textContent = 'Перечитай материал урока «Почему в разных странах и городах разные часовые пояса?» и попробуй пройти викторину снова!';
+      }
+    }
+
+    function restartQuiz() {
+      startQuiz();
+    }
+  </script>
+</body>
+</html>
